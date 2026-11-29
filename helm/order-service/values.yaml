@@ -1,0 +1,35 @@
+replicaCount: 1
+
+image:
+  repository: 666278775339.dkr.ecr.ap-south-1.amazonaws.com/order-service
+  tag: "v1"
+  pullPolicy: IfNotPresent
+
+app:
+  name: order-service
+  version: "v1"
+
+service:
+  type: ClusterIP
+  port: 80
+  targetPort: 8000
+
+resources:
+  requests:
+    cpu: 100m
+    memory: 128Mi
+
+  limits:
+    cpu: 500m
+    memory: 256Mi
+
+probes:
+  readiness:
+    path: /readyz
+    initialDelaySeconds: 5
+    periodSeconds: 10
+
+  liveness:
+    path: /healthz
+    initialDelaySeconds: 10
+    periodSeconds: 15

@@ -1,0 +1,11 @@
+apiVersion: v2
+
+name: order-service
+
+description: Helm chart for the SLO GitOps platform order service
+
+type: application
+
+version: 0.1.0
+
+appVersion: "v1"
