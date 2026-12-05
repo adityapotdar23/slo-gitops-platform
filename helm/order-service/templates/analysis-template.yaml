@@ -14,13 +14,16 @@ spec:
         prometheus:
           address: http://monitoring-kube-prometheus-prometheus.monitoring.svc.cluster.local:9090
           query: |
-            sum(
-              rate(
-                http_requests_total{
-                  namespace="order-service",
-                  status=~"5.."
-                }[5m]
+            (
+              sum(
+                rate(
+                  http_requests_total{
+                    namespace="order-service",
+                    status=~"5.."
+                  }[5m]
+                )
               )
+              or vector(0)
             )
             /
             sum(
