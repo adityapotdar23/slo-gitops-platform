@@ -29,6 +29,7 @@ probes:
     initialDelaySeconds: 5
     periodSeconds: 10
 
+
   liveness:
     path: /healthz
     initialDelaySeconds: 10
