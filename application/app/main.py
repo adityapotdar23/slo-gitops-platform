@@ -130,17 +130,22 @@ async def get_orders(
     if delay_ms:
         await asyncio.sleep(delay_ms / 1000)
 
-    if fail:
-        return JSONResponse(
-            status_code=500,
-            content={"error": "Simulated internal server error"}
-        )
+    return JSONResponse(
+        status_code=500,
+        content={"error": "Simulated internal server error"}
+    )
+    
+    # if fail:
+    #     return JSONResponse(
+    #         status_code=500,
+    #         content={"error": "Simulated internal server error"}
+    #     )
 
-    return {
-        "orders": [
-            {"id": 101, "item": "Laptop"},
-            {"id": 102, "item": "Keyboard"}
-        ],
-        "version": APP_VERSION,
-        "status": "success"
-    }
+    # return {
+    #     "orders": [
+    #         {"id": 101, "item": "Laptop"},
+    #         {"id": 102, "item": "Keyboard"}
+    #     ],
+    #     "version": APP_VERSION,
+    #     "status": "success"
+    # }
