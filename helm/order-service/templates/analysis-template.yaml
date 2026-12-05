@@ -1,0 +1,68 @@
+apiVersion: argoproj.io/v1alpha1
+kind: AnalysisTemplate
+metadata:
+  name: order-service-slo-analysis
+  namespace: {{ .Release.Namespace }}
+spec:
+  metrics:
+    - name: availability-error-ratio
+      interval: 1m
+      count: 3
+      failureLimit: 1
+      successCondition: result[0] < 0.001
+      provider:
+        prometheus:
+          address: http://monitoring-kube-prometheus-prometheus.monitoring.svc.cluster.local:9090
+          query: |
+            sum(
+              rate(
+                http_requests_total{
+                  namespace="order-service",
+                  status=~"5.."
+                }[5m]
+              )
+            )
+            /
+            sum(
+              rate(
+                http_requests_total{
+                  namespace="order-service"
+                }[5m]
+              )
+            )
+
+    - name: latency-error-ratio
+      interval: 1m
+      count: 3
+      failureLimit: 1
+      successCondition: result[0] < 0.05
+      provider:
+        prometheus:
+          address: http://monitoring-kube-prometheus-prometheus.monitoring.svc.cluster.local:9090
+          query: |
+            (
+              sum(
+                rate(
+                  http_request_duration_seconds_count{
+                    namespace="order-service"
+                  }[5m]
+                )
+              )
+              -
+              sum(
+                rate(
+                  http_request_duration_seconds_bucket{
+                    namespace="order-service",
+                    le="0.3"
+                  }[5m]
+                )
+              )
+            )
+            /
+            sum(
+              rate(
+                http_request_duration_seconds_count{
+                  namespace="order-service"
+                }[5m]
+              )
+            )
