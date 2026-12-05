@@ -24,7 +24,17 @@ spec:
       maxSurge: 1
       maxUnavailable: 0
       steps:
-        - setWeight: 50
-        - pause:
-            duration: 60
-        - setWeight: 100
+      # Send approximately 50% of traffic to the canary
+      - setWeight: 50
+
+      # Give the new version time to receive traffic
+      - pause:
+          duration: 60
+
+      # Evaluate availability and latency using Prometheus
+      - analysis:
+          templates:
+            - templateName: order-service-slo-analysis
+
+      # Promote the canary after successful analysis
+      - setWeight: 100
