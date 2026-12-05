@@ -5,6 +5,24 @@ metadata:
   namespace: {{ .Release.Namespace }}
 spec:
   metrics:
+    - name: minimum-request-volume
+      interval: 1m
+      count: 3
+      failureLimit: 1
+      successCondition: result[0] >= 10
+      failureCondition: result[0] < 10
+      provider:
+        prometheus:
+          address: http://monitoring-kube-prometheus-prometheus.monitoring.svc.cluster.local:9090
+          query: |
+            sum(
+              increase(
+                http_requests_total{
+                  namespace="order-service"
+                }[5m]
+              )
+            )
+            or vector(0)
     - name: availability-error-ratio
       interval: 1m
       count: 3
