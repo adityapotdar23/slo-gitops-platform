@@ -7,7 +7,7 @@ image:
 
 app:
   name: order-service
-  version: "v1"
+  version: "v5"
 
 service:
   type: ClusterIP

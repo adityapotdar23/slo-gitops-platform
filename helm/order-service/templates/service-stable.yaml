@@ -1,0 +1,15 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: order-service-stable
+  namespace: order-service
+spec:
+  type: ClusterIP
+  selector:
+    app.kubernetes.io/name: order-service
+    app.kubernetes.io/instance: order-service
+  ports:
+    - name: http
+      port: 80
+      targetPort: 8000
+      protocol: TCP
