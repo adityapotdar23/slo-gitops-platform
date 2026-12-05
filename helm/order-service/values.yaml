@@ -1,4 +1,4 @@
-replicaCount: 1
+replicaCount: 2
 
 image:
   repository: 666278775339.dkr.ecr.ap-south-1.amazonaws.com/order-service

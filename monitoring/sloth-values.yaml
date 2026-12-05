@@ -1,0 +1,18 @@
+# Lightweight Sloth controller configuration
+
+resources:
+  requests:
+    cpu: 5m
+    memory: 75Mi
+  limits:
+    cpu: 50m
+    memory: 150Mi
+
+# Disable Git Sync and external common SLI plugins initially.
+commonPlugins:
+  enabled: false
+
+# Keep controller metrics enabled.
+metrics:
+  enabled: true
+  prometheusLabels: {}

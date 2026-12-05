@@ -22,3 +22,5 @@ Thumbs.db
 
 # Helm
 rendered/
+
+monitoring/rendered*.yaml

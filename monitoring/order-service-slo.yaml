@@ -1,0 +1,79 @@
+apiVersion: sloth.slok.dev/v1
+kind: PrometheusServiceLevel
+metadata:
+  name: order-service-slo
+  namespace: monitoring
+spec:
+  service: order-service
+
+  # Prometheus selects rules with this label.
+  labels:
+    release: monitoring
+    team: platform
+
+  slos:
+    - name: requests-availability
+      objective: 99.9
+      description: "99.9% of order-service HTTP requests should succeed."
+
+      sli:
+        events:
+          errorQuery: |
+            sum(
+              rate(
+                http_requests_total{
+                  namespace="order-service",
+                  status=~"5.."
+                }[{{.window}}]
+              )
+            )
+
+          totalQuery: |
+            sum(
+              rate(
+                http_requests_total{
+                  namespace="order-service"
+                }[{{.window}}]
+              )
+            )
+
+      alerting:
+        name: OrderServiceAvailability
+        labels:
+          team: platform
+          severity: warning
+    - name: requests-latency
+      objective: 95
+      description: "95% of order-service HTTP requests should complete within 300ms."
+      sli:
+        events:
+          errorQuery: |
+            sum(
+              rate(
+                http_request_duration_seconds_count{
+                  namespace="order-service"
+                }[{{.window}}]
+              )
+            )
+            -
+            sum(
+              rate(
+                http_request_duration_seconds_bucket{
+                  namespace="order-service",
+                  le="0.3"
+                }[{{.window}}]
+              )
+            )
+          totalQuery: |
+            sum(
+              rate(
+                http_request_duration_seconds_count{
+                  namespace="order-service"
+                }[{{.window}}]
+              )
+            )
+      alerting:
+        name: OrderServiceLatency
+        labels:
+          team: platform
+          severity: warning

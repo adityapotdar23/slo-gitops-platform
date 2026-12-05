@@ -1,4 +1,3 @@
-
 apiVersion: argoproj.io/v1alpha1
 kind: Application
 
@@ -8,6 +7,14 @@ metadata:
 
 spec:
   project: default
+
+  ignoreDifferences:
+  - group: apps
+    kind: Deployment
+    name: order-service
+    namespace: order-service
+    jsonPointers:
+      - /spec/replicas
 
   source:
     repoURL: https://github.com/adityapotdar23/slo-gitops-platform.git
@@ -28,3 +35,4 @@ spec:
 
     syncOptions:
       - CreateNamespace=true
+      - RespectIgnoreDifferences=true
