@@ -40,6 +40,10 @@ spec:
           env:
             - name: APP_VERSION
               value: {{ .Values.app.version | quote }}
+            - name: POD_TEMPLATE_HASH
+              valueFrom:
+                fieldRef:
+                  fieldPath: metadata.labels['rollouts-pod-template-hash']
 
           resources:
             {{- toYaml .Values.resources | nindent 12 }}

@@ -14,6 +14,7 @@ from prometheus_client import (
 
 APP_NAME = "order-service"
 APP_VERSION = os.getenv("APP_VERSION", "v1")
+POD_TEMPLATE_HASH = os.getenv("POD_TEMPLATE_HASH", "unknown")
 
 app = FastAPI(
     title="Order Service",
@@ -26,14 +27,14 @@ app = FastAPI(
 REQUEST_COUNT = Counter(
     "http_requests",
     "Total number of HTTP requests",
-    ["method", "path", "status", "version"],
+    ["method", "path", "status", "version", "pod_template_hash"],
 )
 
 # Request duration in seconds.
 REQUEST_LATENCY = Histogram(
     "http_request_duration_seconds",
     "HTTP request latency in seconds",
-    ["method", "path", "version"],
+    ["method", "path", "version", "pod_template_hash"],
     buckets=(
         0.05, 0.1, 0.2, 0.3, 0.5,
         1.0, 2.0, 5.0
@@ -62,11 +63,11 @@ async def prometheus_middleware(request, call_next):
         elapsed = time.perf_counter() - start_time
 
         REQUEST_COUNT.labels(
-            request.method, path, str(status), APP_VERSION
+            request.method, path, str(status), APP_VERSION, POD_TEMPLATE_HASH
         ).inc()
 
         REQUEST_LATENCY.labels(
-            request.method, path, APP_VERSION
+            request.method, path, APP_VERSION, POD_TEMPLATE_HASH
         ).observe(elapsed)
 
         raise
@@ -74,11 +75,11 @@ async def prometheus_middleware(request, call_next):
     elapsed = time.perf_counter() - start_time
 
     REQUEST_COUNT.labels(
-        request.method, path, str(status), APP_VERSION
+        request.method, path, str(status), APP_VERSION, POD_TEMPLATE_HASH
     ).inc()
 
     REQUEST_LATENCY.labels(
-        request.method, path, APP_VERSION
+        request.method, path, APP_VERSION, POD_TEMPLATE_HASH
     ).observe(elapsed)
 
     return response

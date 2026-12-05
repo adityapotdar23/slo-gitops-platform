@@ -4,6 +4,8 @@ metadata:
   name: order-service-slo-analysis
   namespace: {{ .Release.Namespace }}
 spec:
+  args:
+  - name: latest-hash
   metrics:
     - name: minimum-request-volume
       interval: 1m
@@ -18,7 +20,8 @@ spec:
             sum(
               increase(
                 http_requests_total{
-                  namespace="order-service"
+                  namespace="order-service",
+                  pod_template_hash=~"{{`{{args.latest-hash}}`}}"
                 }[5m]
               )
             )
@@ -39,7 +42,8 @@ spec:
                   rate(
                     http_requests_total{
                       namespace="order-service",
-                      status=~"5.."
+                      status=~"5..",
+                      pod_template_hash=~"{{`{{args.latest-hash}}`}}"
                     }[5m]
                   )
                 )
@@ -51,7 +55,8 @@ spec:
                   sum(
                     rate(
                       http_requests_total{
-                        namespace="order-service"
+                        namespace="order-service",
+                        pod_template_hash=~"{{`{{args.latest-hash}}`}}"
                       }[5m]
                     )
                   )
@@ -76,7 +81,8 @@ spec:
                 sum(
                   rate(
                     http_request_duration_seconds_count{
-                      namespace="order-service"
+                      namespace="order-service",
+                      pod_template_hash=~"{{`{{args.latest-hash}}`}}"
                     }[5m]
                   )
                 )
@@ -85,7 +91,8 @@ spec:
                   rate(
                     http_request_duration_seconds_bucket{
                       namespace="order-service",
-                      le="0.3"
+                      le="0.3",
+                      pod_template_hash=~"{{`{{args.latest-hash}}`}}"
                     }[5m]
                   )
                 )
@@ -98,7 +105,8 @@ spec:
                 sum(
                   rate(
                     http_request_duration_seconds_count{
-                      namespace="order-service"
+                      namespace="order-service",
+                      pod_template_hash=~"{{`{{args.latest-hash}}`}}"
                     }[5m]
                   )
                 )

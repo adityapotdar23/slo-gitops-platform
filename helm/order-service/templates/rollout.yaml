@@ -38,16 +38,28 @@ spec:
         - analysis:
             templates:
               - templateName: order-service-slo-analysis
+            args:
+              - name: latest-hash
+                valueFrom:
+                  podTemplateHashValue: Latest
         - setWeight: 25
         - pause:
             duration: 60
         - analysis:
             templates:
               - templateName: order-service-slo-analysis
+            args:
+              - name: latest-hash
+                valueFrom:
+                  podTemplateHashValue: Latest
         - setWeight: 50
         - pause:
             duration: 60
         - analysis:
             templates:
               - templateName: order-service-slo-analysis
+            args:
+              - name: latest-hash
+                valueFrom:
+                  podTemplateHashValue: Latest
         - setWeight: 100
