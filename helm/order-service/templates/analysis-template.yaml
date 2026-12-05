@@ -15,22 +15,30 @@ spec:
           address: http://monitoring-kube-prometheus-prometheus.monitoring.svc.cluster.local:9090
           query: |
             (
-              sum(
-                rate(
-                  http_requests_total{
-                    namespace="order-service",
-                    status=~"5.."
-                  }[5m]
+              (
+                sum(
+                  rate(
+                    http_requests_total{
+                      namespace="order-service",
+                      status=~"5.."
+                    }[5m]
+                  )
                 )
+                or vector(0)
               )
-              or vector(0)
-            )
-            /
-            sum(
-              rate(
-                http_requests_total{
-                  namespace="order-service"
-                }[5m]
+              /
+              clamp_min(
+                (
+                  sum(
+                    rate(
+                      http_requests_total{
+                        namespace="order-service"
+                      }[5m]
+                    )
+                  )
+                  or vector(0)
+                ),
+                0.000001
               )
             )
 
@@ -44,28 +52,37 @@ spec:
           address: http://monitoring-kube-prometheus-prometheus.monitoring.svc.cluster.local:9090
           query: |
             (
-              sum(
-                rate(
-                  http_request_duration_seconds_count{
-                    namespace="order-service"
-                  }[5m]
+              (
+                sum(
+                  rate(
+                    http_request_duration_seconds_count{
+                      namespace="order-service"
+                    }[5m]
+                  )
+                )
+                -
+                sum(
+                  rate(
+                    http_request_duration_seconds_bucket{
+                      namespace="order-service",
+                      le="0.3"
+                    }[5m]
+                  )
                 )
               )
-              -
-              sum(
-                rate(
-                  http_request_duration_seconds_bucket{
-                    namespace="order-service",
-                    le="0.3"
-                  }[5m]
-                )
-              )
+              or vector(0)
             )
             /
-            sum(
-              rate(
-                http_request_duration_seconds_count{
-                  namespace="order-service"
-                }[5m]
-              )
+            clamp_min(
+              (
+                sum(
+                  rate(
+                    http_request_duration_seconds_count{
+                      namespace="order-service"
+                    }[5m]
+                  )
+                )
+                or vector(0)
+              ),
+              0.000001
             )
