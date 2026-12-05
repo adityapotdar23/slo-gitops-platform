@@ -87,14 +87,10 @@ async def prometheus_middleware(request, call_next):
 @app.get("/")
 async def root():
     return {
-        "message": "Order Service v3 is running",
-        "version": "v3"
+        "application": APP_NAME,
+        "version": APP_VERSION,
+        "message": "Order service is running"
     }
-    # return {
-    #     "application": APP_NAME,
-    #     "version": APP_VERSION,
-    #     "message": "Order service is running"
-    # }
 
 
 @app.get("/healthz")
@@ -130,22 +126,17 @@ async def get_orders(
     if delay_ms:
         await asyncio.sleep(delay_ms / 1000)
 
-    return JSONResponse(
-        status_code=500,
-        content={"error": "Simulated internal server error"}
-    )
-    
-    # if fail:
-    #     return JSONResponse(
-    #         status_code=500,
-    #         content={"error": "Simulated internal server error"}
-    #     )
+    if fail:
+        return JSONResponse(
+            status_code=500,
+            content={"error": "Simulated internal server error"}
+        )
 
-    # return {
-    #     "orders": [
-    #         {"id": 101, "item": "Laptop"},
-    #         {"id": 102, "item": "Keyboard"}
-    #     ],
-    #     "version": APP_VERSION,
-    #     "status": "success"
-    # }
+    return {
+        "orders": [
+            {"id": 101, "item": "Laptop"},
+            {"id": 102, "item": "Keyboard"}
+        ],
+        "version": APP_VERSION,
+        "status": "success"
+    }

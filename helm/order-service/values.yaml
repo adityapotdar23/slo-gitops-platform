@@ -2,7 +2,7 @@ replicaCount: 2
 
 image:
   repository: 666278775339.dkr.ecr.ap-south-1.amazonaws.com/order-service
-  tag: "v4"
+  tag: "v5"
   pullPolicy: IfNotPresent
 
 app:
