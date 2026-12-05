@@ -87,8 +87,8 @@ async def prometheus_middleware(request, call_next):
 @app.get("/")
 async def root():
     return {
-        "message": "Order Service v2 is running",
-        "version": "v2"
+        "message": "Order Service v3 is running",
+        "version": "v3"
     }
     # return {
     #     "application": APP_NAME,
