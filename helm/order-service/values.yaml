@@ -2,12 +2,12 @@ replicaCount: 2
 
 image:
   repository: 666278775339.dkr.ecr.ap-south-1.amazonaws.com/order-service
-  tag: "v4"
+  tag: "v8"
   pullPolicy: IfNotPresent
 
 app:
   name: order-service
-  version: "v4"
+  version: "v8"
 
 service:
   type: ClusterIP
