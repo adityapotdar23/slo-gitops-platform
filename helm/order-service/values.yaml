@@ -2,12 +2,12 @@ replicaCount: 2
 
 image:
   repository: 666278775339.dkr.ecr.ap-south-1.amazonaws.com/order-service
-  tag: "v8"
+  tag: "v9"
   pullPolicy: IfNotPresent
 
 app:
   name: order-service
-  version: "v8"
+  version: "v9"
 
 failureSimulation: false
 
