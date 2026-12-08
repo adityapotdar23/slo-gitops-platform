@@ -9,6 +9,8 @@ app:
   name: order-service
   version: "v8"
 
+failureSimulation: false
+
 service:
   type: ClusterIP
   port: 80

@@ -15,6 +15,9 @@ from prometheus_client import (
 APP_NAME = "order-service"
 APP_VERSION = os.getenv("APP_VERSION", "v1")
 POD_TEMPLATE_HASH = os.getenv("POD_TEMPLATE_HASH", "unknown")
+SIMULATE_FAILURE = (
+    os.getenv("SIMULATE_FAILURE", "false").lower() == "true"
+)
 
 app = FastAPI(
     title="Order Service",
@@ -127,7 +130,7 @@ async def get_orders(
     if delay_ms:
         await asyncio.sleep(delay_ms / 1000)
 
-    if fail:
+    if fail or SIMULATE_FAILURE:
         return JSONResponse(
             status_code=500,
             content={"error": "Simulated internal server error"}
