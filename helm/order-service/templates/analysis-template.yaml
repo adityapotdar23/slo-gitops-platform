@@ -11,6 +11,7 @@ spec:
       interval: 1m
       count: 3
       failureLimit: 1
+      inconclusiveLimit: 0
       successCondition: result[0] >= 10
       failureCondition: result[0] < 10
       provider:
