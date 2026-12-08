@@ -23,6 +23,8 @@ spec:
       labels:
         app.kubernetes.io/name: {{ include "order-service.name" . }}
         app.kubernetes.io/instance: {{ .Release.Name }}
+      annotations:
+        rollout-retry: "2026-12-08-retry-1"
 
     spec:
       containers:
