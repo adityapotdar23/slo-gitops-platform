@@ -9,7 +9,7 @@ app:
   name: order-service
   version: "v9"
 
-failureSimulation: true
+failureSimulation: false
 
 service:
   type: ClusterIP
